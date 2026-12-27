@@ -107,3 +107,21 @@
   }
 
 })();
+
+// Project gallery lightbox
+(function () {
+  var box = document.querySelector('.lightbox');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.g-item'));
+  if (!box || !box.showModal) return;
+  var i = 0;
+  var show = function (n) {
+    i = (n + items.length) % items.length;
+    var img = box.querySelector('img');
+    img.src = items[i].dataset.full; img.alt = items[i].dataset.cap;
+    box.querySelector('p').textContent = items[i].dataset.cap + ' (' + (i + 1) + '/' + items.length + ')';
+  };
+  items.forEach(function (el, n) { el.addEventListener('click', function () { show(n); box.showModal(); }); });
+  box.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show(i + Number(b.dataset.go)); }); });
+  box.querySelector('[data-close]').addEventListener('click', function () { box.close(); });
+  box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+})();
