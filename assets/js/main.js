@@ -93,7 +93,7 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(compose()), '_blank', 'noopener');
+      window.open('https://wa.me/' + (window.AMC_WA || PHONE) + '?text=' + encodeURIComponent(compose()), '_blank', 'noopener');
     });
 
     var mailBtn = document.getElementById('send-mail');
@@ -101,7 +101,7 @@
       mailBtn.addEventListener('click', function () {
         if (!form.reportValidity()) return;
         var subject = 'Demande de devis - ' + (new FormData(form).get('name') || '');
-        window.location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(compose());
+        window.location.href = 'mailto:' + (window.AMC_MAIL || MAIL) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(compose());
       });
     }
   }
