@@ -1,19 +1,40 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tableau de bord | AMC Construction</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#edf0f3;color:#232c42}
-nav{background:#232c42;display:flex;gap:4px;padding:10px;position:sticky;top:0;overflow-x:auto}
-nav button{background:none;color:#fff}nav button.on{background:#c4122f}
-main{max-width:960px;margin:auto;padding:16px}
-button{font:inherit;border:0;border-radius:8px;padding:10px 14px;background:#c4122f;color:#fff;cursor:pointer;white-space:nowrap}
-button.g{background:#d3dae0;color:#232c42}
-input,textarea,select{font:inherit;width:100%;padding:10px;border:1px solid #d3dae0;border-radius:8px;margin:4px 0 12px}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.big{font-size:32px;font-weight:700}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row b{flex:1;min-width:140px}
-.row img{width:56px;height:56px;object-fit:cover;border-radius:8px}
-.bar{height:10px;background:#c4122f;border-radius:5px;margin-bottom:8px;min-width:2px}
-@media(min-width:800px){body{display:flex;min-height:100vh}nav{flex-direction:column;width:210px;height:100vh}main{flex:1}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#232c42;--red:#c4122f;--bg:#f3f5f8;--line:#e3e7ed;--mute:#6b7689}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{margin:0;letter-spacing:-.02em}h3{font-size:16px;margin-bottom:12px}small,.mute{color:var(--mute)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--ink);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav .brand,nav .out{display:none}
+nav button{background:none;color:#aeb7c9;flex-direction:column;gap:2px;font-size:11px;padding:6px}nav button.on{background:var(--red);color:#fff}
+main{padding:18px 16px 96px;max-width:1180px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}header h1{font-size:26px}
+button,.btn{font:inherit;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:9px 14px;background:var(--red);color:#fff;cursor:pointer;text-decoration:none}
+button.g,.btn.g{background:#fff;color:var(--ink);border-color:var(--line)}button.d{background:#fff;color:var(--red);border-color:var(--line)}
+button:disabled{opacity:.6}:focus-visible{outline:3px solid #f0a04b;outline-offset:2px}
+input,textarea,select{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 16px;background:#fff;color:inherit}
+header select,header input{width:auto;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;min-width:0}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px}.kpis .card{margin:0}
+.ic{display:inline-flex;padding:9px;border-radius:10px;background:#fdecef;color:var(--red)}
+.big{font-size:30px;font-weight:750;margin-top:8px}.up{color:#137a4b}.down{color:var(--red)}
+.cols{display:grid;gap:0 16px}
+.chart{width:100%;height:220px;stroke:none}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.bar{height:6px;background:var(--red);border-radius:3px;margin:-4px 0 8px}
+.items{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.item{padding:0;overflow:hidden;margin:0;display:flex;flex-direction:column}.item img,.noimg{width:100%;height:160px;object-fit:cover;background:var(--line)}
+.item div{padding:14px;flex:1}.item footer{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+.tag{font-size:12px;border-radius:20px;padding:2px 10px;background:#e4f5ec;color:#137a4b}.tag.off{background:#eceef2;color:var(--mute)}
+.login{min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(135deg,#232c42 55%,#c4122f)}
+.login form{width:100%;max-width:400px;padding:30px;margin:0}.login img,.brand img{max-width:160px;max-height:64px}.login button{width:100%}
+.toast{position:fixed;right:16px;bottom:90px;z-index:9;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px}
+@media(min-width:860px){
+nav{inset:0 auto 0 0;width:240px;flex-direction:column;justify-content:flex-start;gap:4px;padding:16px}
+nav .brand{display:block;background:#fff;border-radius:12px;padding:12px;text-align:center;margin-bottom:20px}
+nav .out{display:inline-flex;margin-top:auto}nav button{flex-direction:row;justify-content:flex-start;font-size:15px;gap:12px;padding:11px 12px}
+body.in main{margin-left:240px;padding:28px 32px}.cols{grid-template-columns:2fr 1fr}.toast{bottom:20px}}
 </style></head><body>
 <nav hidden></nav><main></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -25,29 +46,50 @@ const src=u=>/^https?:/.test(u)?u:'../'+u;
 const ok=r=>{if(r.error){alert(r.error.message);throw r.error}return r.data};
 const F={services:[['title','Titre'],['description','Description'],['items','Prestations (une par ligne)','area'],['position','Ordre','number']],
 projects:[['title','Titre'],['description','Description','area'],['position','Ordre','number']]};
-function login(){N.hidden=true;M.innerHTML='<form class="card" style="max-width:360px;margin:10vh auto"><h2>Connexion</h2><input name="email" type="email" placeholder="E-mail" required><input name="password" type="password" placeholder="Mot de passe" required><button>Se connecter</button></form>';
+const I={stats:'M4 20V10M10 20V4M16 20v-7M22 20H2',services:'M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',projects:'M3 7h7l2 2h9v10H3z',contact:'M4 5h16v14H4zM4 7l8 6 8-6',out:'M10 4H4v16h6M16 8l4 4-4 4M20 12H9',view:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',whatsapp:'M4 20l1.5-4A8 8 0 1 1 8 18.500z',phone:'M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4C10 20 4 14 5 4z',email:'M4 5h16v14H4zM4 7l8 6 8-6',form:'M6 3h9l4 4v14H6zM9 12h7M9 16h7'};
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+const L={view:'Pages vues',whatsapp:'Clics WhatsApp',phone:'Appels',email:'Clics e-mail',form:'Formulaires'};
+const P={'index.html':'Accueil',index:'Accueil',services:'Services',projets:'Projets',contact:'Contact','a-propos':'À propos'};
+const name=p=>P[p]||P[String(p).replace('.html','')]||p;
+const logo='<img src="../assets/img/logo-full.png" alt="AMC Construction">';
+const head=(t,sub,actions='')=>`<header><div><h1>${t}</h1><small>${sub}</small></div><div style="display:flex;gap:8px;flex-wrap:wrap">${actions}<a class="btn g" href="../" target="_blank" rel="noopener">Voir le site</a></div></header>`;
+function toast(t){const d=document.createElement('div');d.className='toast';d.role='status';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2500)}
+async function out(){await db.auth.signOut();login()}
+function login(){N.hidden=true;document.body.className='';M.style.cssText='padding:0;max-width:none';
+M.innerHTML=`<div class="login"><form class="card">${logo}<h2 style="margin-top:20px">Espace administrateur</h2><p class="mute">Connectez-vous pour gérer votre site.</p><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button>Se connecter</button></form></div>`;
 M.querySelector('form').onsubmit=async e=>{e.preventDefault();ok(await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target))));start()}}
 async function start(){const{data}=await db.auth.getSession();if(!data.session)return login();
 if(!ok(await db.rpc('is_admin'))){await db.auth.signOut();alert('Ce compte n’est pas administrateur.');return login()}
-N.hidden=false;N.innerHTML='';[['Statistiques',stats],['Services',()=>items('services')],['Projets',()=>items('projects')],['Contact',contact],['Déconnexion',async()=>{await db.auth.signOut();login()}]].forEach(([t,f],i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{[...N.children].forEach(x=>x.classList.toggle('on',x===b));f()};N.append(b);if(!i)b.click()})}
-async function stats(days=30){const s=ok(await db.rpc('stats',{days})),t=s.totals;
-const bars=(a,k)=>{const m=Math.max(1,...a.map(x=>x.n));return a.map(x=>`<div>${esc(x[k])} : ${x.n}</div><div class="bar" style="width:${x.n/m*100}%"></div>`).join('')||'Aucune donnée.'};
-M.innerHTML='<h2>Statistiques</h2><select><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option><option value="365">12 mois</option></select><div class="grid">'+[['view','Pages vues'],['whatsapp','Clics WhatsApp'],['phone','Appels'],['email','Clics e-mail'],['form','Formulaires envoyés']].map(([k,l])=>`<div class="card">${l}<div class="big">${t[k]||0}</div></div>`).join('')+`</div><div class="card"><h3>Visites par jour</h3>${bars(s.daily,'d')}</div><div class="card"><h3>Pages les plus vues</h3>${bars(s.pages,'page')}</div>`;
+M.style.cssText='';document.body.className='in';N.hidden=false;N.innerHTML=`<div class="brand">${logo}</div>`;
+[['stats','Statistiques',()=>stats()],['services','Services',()=>items('services')],['projects','Projets',()=>items('projects')],['contact','Contact',contact],['out','Quitter',out]].forEach(([k,t,f])=>{const b=document.createElement('button');b.innerHTML=icon(k)+`<span>${t}</span>`;if(k==='out')b.style.marginTop='auto';b.onclick=()=>{if(k!=='out')N.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));f()};N.append(b)});
+N.querySelector('button').click()}
+function chart(daily,days){const m=Object.fromEntries(daily.map(x=>[x.d,x.n])),v=[],d=[];for(let i=days-1;i>=0;i--){const k=new Date(Date.now()-i*864e5).toISOString().slice(0,10);d.push(k);v.push(m[k]||0)}
+const max=Math.max(1,...v),pts=v.map((n,i)=>`${i/(v.length-1)*600},${190-n/max*170}`).join(' ');
+return `<small>Maximum : ${max} visite(s) par jour</small><svg class="chart" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="Visites par jour">${[20,105,190].map(y=>`<path d="M0 ${y}H600" style="stroke:#e3e7ed" vector-effect="non-scaling-stroke"/>`).join('')}<polygon points="0,190 ${pts} 600,190" fill="#c4122f1a"/><polyline points="${pts}" style="stroke:#c4122f;stroke-width:2.5" vector-effect="non-scaling-stroke"/></svg><div class="line"><small>${d[0]}</small><small>${d[d.length-1]}</small></div>`}
+async function stats(days=30){const[a,b,ev,sv,pj]=await Promise.all([db.rpc('stats',{days}),db.rpc('stats',{days:days*2}),db.from('events').select('type,page,created_at').order('created_at',{ascending:false}).limit(8),db.from('services').select('visible'),db.from('projects').select('visible')]);
+const s=ok(a),all=ok(b).totals,t=s.totals,leads=['whatsapp','phone','email','form'].reduce((n,k)=>n+(t[k]||0),0);
+const kpi=k=>{const n=t[k]||0,p=(all[k]||0)-n,diff=p?Math.round((n-p)/p*100):null;return `<div class="card"><span class="ic">${icon(k)}</span><div class="big">${n}</div><div>${L[k]}</div><small class="${diff<0?'down':diff>0?'up':''}">${diff===null?'Pas encore de comparaison':(diff>0?'+':'')+diff+' % vs période précédente'}</small></div>`};
+const max=Math.max(1,...s.pages.map(x=>x.n)),count=r=>ok(r).filter(x=>x.visible).length;
+M.innerHTML=head('Statistiques','Activité de votre site',`<select aria-label="Période"><option value="7">7 jours</option><option value="30">30 jours</option><option value="90">90 jours</option></select>`)+`<div class="kpis">${Object.keys(L).map(kpi).join('')}</div>
+<div class="cols"><div class="card"><h3>Visites</h3>${chart(s.daily,days)}</div><div class="card"><h3>Résumé</h3><div class="line">Prises de contact<b>${leads}</b></div><div class="line">Contacts pour 100 pages vues<b>${t.view?(leads/t.view*100).toFixed(1):0}</b></div><div class="line">Services en ligne<b>${count(sv)}</b></div><div class="line">Projets en ligne<b>${count(pj)}</b></div></div>
+<div class="card"><h3>Pages les plus vues</h3>${s.pages.map(x=>`<div class="line" style="border:0">${esc(name(x.page))}<b>${x.n}</b></div><div class="bar" style="width:${x.n/max*100}%"></div>`).join('')||'<p class="mute">Les visites apparaîtront ici.</p>'}</div>
+<div class="card"><h3>Activité récente</h3>${ok(ev).map(e=>`<div class="line"><span>${L[e.type]}<br><small>${esc(name(e.page))}</small></span><small>${new Date(e.created_at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}</small></div>`).join('')||'<p class="mute">Rien pour le moment.</p>'}</div></div>`;
 const q=M.querySelector('select');q.value=days;q.onchange=()=>stats(+q.value)}
-async function items(t){const d=ok(await db.from(t).select('*').order('position'));
-M.innerHTML=`<h2>${t==='services'?'Services':'Projets'}</h2><p><button id="add">Ajouter</button></p>`+d.map((x,i)=>`<div class="card row" data-i="${i}">${x.image?`<img src="${esc(src(x.image))}" alt="">`:''}<b>${esc(x.title)}${x.visible?'':' (masqué)'}</b><button class="g" data-a="e">Modifier</button><button class="g" data-a="v">${x.visible?'Masquer':'Afficher'}</button><button data-a="d">Supprimer</button></div>`).join('');
+async function items(t){const d=ok(await db.from(t).select('*').order('position')),title=t==='services'?'Services':'Projets';
+M.innerHTML=head(title,`${d.length} au total, ${d.filter(x=>x.visible).length} en ligne`,'<input type="search" placeholder="Rechercher" aria-label="Rechercher"><button id="add">Ajouter</button>')+'<div class="items">'+d.map((x,i)=>`<article class="card item" data-i="${i}">${x.image?`<img src="${esc(src(x.image))}" alt="" loading="lazy">`:'<span class="noimg"></span>'}<div><span class="tag${x.visible?'':' off'}">${x.visible?'En ligne':'Masqué'}</span><h3 style="margin:10px 0 4px">${esc(x.title)}</h3><small>${esc(x.description)}</small></div><footer><button class="g" data-a="e">Modifier</button><button class="g" data-a="v">${x.visible?'Masquer':'Afficher'}</button><button class="d" data-a="d">Supprimer</button></footer></article>`).join('')+'</div>'+(d.length?'':'<div class="card">Aucun élément. Cliquez sur « Ajouter ».</div>');
 M.querySelector('#add').onclick=()=>edit(t,{position:d.length});
-M.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const x=d[b.parentNode.dataset.i],a=b.dataset.a;if(a==='e')return edit(t,x);
-if(a==='v')ok(await db.from(t).update({visible:!x.visible}).eq('id',x.id));else{if(!confirm('Supprimer « '+x.title+' » ?'))return;ok(await db.from(t).delete().eq('id',x.id))}items(t)})}
+M.querySelector('[type=search]').oninput=e=>M.querySelectorAll('.item').forEach(c=>c.hidden=!d[c.dataset.i].title.toLowerCase().includes(e.target.value.toLowerCase()));
+M.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const x=d[b.closest('.item').dataset.i],a=b.dataset.a;if(a==='e')return edit(t,x);
+if(a==='v')ok(await db.from(t).update({visible:!x.visible}).eq('id',x.id));else{if(!confirm('Supprimer « '+x.title+' » ?'))return;ok(await db.from(t).delete().eq('id',x.id))}toast('Modification enregistrée');items(t)})}
 async function upload(f){const p=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+f.name.split('.').pop();ok(await db.storage.from('media').upload(p,f));return db.storage.from('media').getPublicUrl(p).data.publicUrl}
-function form(title,fields,x,extra,save){M.innerHTML=`<form class="card"><h2>${title}</h2>`+fields.map(([k,l,y])=>`<label>${l}${y==='area'?`<textarea name="${k}" rows="4">${esc(x[k])}</textarea>`:`<input name="${k}" type="${y||'text'}" value="${esc(x[k])}">`}</label>`).join('')+extra+'<button>Enregistrer</button></form>';
-const f=M.querySelector('form');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;try{await save(f,Object.fromEntries(fields.map(([k,,y])=>[k,y==='number'?+f[k].value:f[k].value.trim()])))}finally{b.disabled=false}}}
+function form(title,fields,x,extra,save){M.innerHTML=head(title,'Les changements sont publiés dès l’enregistrement')+`<form class="card" style="max-width:720px">`+fields.map(([k,l,y])=>`<label>${l}${y==='area'?`<textarea name="${k}" rows="4">${esc(x[k])}</textarea>`:`<input name="${k}" type="${y||'text'}" value="${esc(x[k])}">`}</label>`).join('')+extra+'<div style="display:flex;gap:8px"><button>Enregistrer</button><button type="button" class="g" id="back">Annuler</button></div></form>';
+const f=M.querySelector('form');f.querySelector('#back').onclick=()=>N.querySelector('.on').click();f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;try{await save(f,Object.fromEntries(fields.map(([k,,y])=>[k,y==='number'?+f[k].value:f[k].value.trim()])))}finally{b.disabled=false}}}
 function edit(t,x){const p=t==='projects';form(x.id?'Modifier':'Ajouter',F[t],x,'<label>Image principale<input type="file" name="img" accept="image/*"></label>'+(p?'<label>Ajouter des photos<input type="file" name="more" accept="image/*" multiple></label>'+(x.url?'':`<p>${(x.photos||[]).length} photo(s). <label><input type="checkbox" name="clear" style="width:auto"> Les retirer</label></p>`):''),async(f,v)=>{
 if(!v.title)return alert('Le titre est obligatoire.');
 if(f.img.files[0])v.image=await upload(f.img.files[0]);
 if(p){const n=[];for(const q of f.more.files)n.push(await upload(q));v.photos=(f.clear&&f.clear.checked?[]:x.photos||[]).concat(n);if(n.length)v.url=''}
-ok(x.id?await db.from(t).update(v).eq('id',x.id):await db.from(t).insert(v));items(t)})}
+ok(x.id?await db.from(t).update(v).eq('id',x.id):await db.from(t).insert(v));toast('Enregistré');items(t)})}
 async function contact(){const c=ok(await db.from('contact').select('*').single());
-form('Coordonnées',[['whatsapp','WhatsApp (+213 …)'],['phone','Téléphone'],['phone2','Téléphone 2'],['email','E-mail','email']],c,'',async(f,v)=>{ok(await db.from('contact').update(v).eq('id',1));alert('Coordonnées enregistrées.')})}
+form('Coordonnées',[['whatsapp','WhatsApp (+213 …)'],['phone','Téléphone'],['phone2','Téléphone 2'],['email','E-mail','email']],c,'',async(f,v)=>{ok(await db.from('contact').update(v).eq('id',1));toast('Coordonnées enregistrées')})}
 start();
 </script></body></html>
