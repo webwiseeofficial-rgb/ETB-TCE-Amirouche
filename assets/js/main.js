@@ -79,7 +79,7 @@
     var compose = function () {
       var d = new FormData(form);
       var lines = [
-        'Bonjour AMC Amirouche,',
+        'Bonjour AMC Construction,',
         '',
         'Nom : ' + (d.get('name') || ''),
         'Société : ' + (d.get('company') || '-'),
