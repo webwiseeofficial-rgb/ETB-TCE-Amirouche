@@ -37,12 +37,12 @@ Murs de soutènement
 Terrassement et plateformes
 Voirie et réseaux divers
 Assainissement','assets/img/chantier.jpg',2);
-insert into services(slug,title,description,items,image,position) values('piscine','Construction de piscine','Piscines sur mesure, du terrassement aux finitions.','Étude et implantation
+insert into services(slug,title,description,items,image,position) values('piscine','Réalisation de piscine','Piscines sur mesure, du terrassement aux finitions.','Étude et implantation
 Terrassement et structure en béton armé
 Étanchéité et revêtement
 Filtration et plomberie
 Plages et abords','assets/img/piscine.jpg',3);
 insert into projects(title,description,image,url,position) values('Aménagement d’un appartement','Cuisine, salon, chambres, dressing et salle de bain.','assets/img/projets/appartement/01.jpg','projet-appartement.html',0);
-insert into projects(title,description,image,url,position) values('Construction de piscines','Du coffrage au local technique.','assets/img/projets/piscines/01.jpg','projet-piscines.html',1);
+insert into projects(title,description,image,url,position) values('Réalisation de piscines','Du coffrage au local technique.','assets/img/projets/piscines/01.jpg','projet-piscines.html',1);
 insert into projects(title,description,image,url,position) values('Carrelage et décoration intérieure','Cloison, sols et modèles de carrelage.','assets/img/projets/carrelage/01.jpg','projet-carrelage.html',2);
 insert into projects(title,description,image,url,position) values('Rénovation et modification d’un appartement AADL','Cloisons, chauffage au sol, enduits et carrelage.','assets/img/projets/aadl/08.jpg','projet-aadl.html',3);

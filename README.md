@@ -1,4 +1,4 @@
-# AMC - ETB TCE Amirouche
+# AMC Construction
 
 Site statique prêt pour Vercel (aucun build).
 
